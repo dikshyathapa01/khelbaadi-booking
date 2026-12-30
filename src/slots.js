@@ -30,10 +30,8 @@ export function openHours(pitch, date) {
   const day = weekdayOf(date);
   if (venue.closedDays.includes(day)) return [];
   const open = Number(venue.opens.slice(0, 2));
-  const isLateDay = (day === 5 || day === 6) && venue.lateClose;
-  const closeStr = isLateDay
-    ? (typeof venue.lateClose === 'string' ? venue.lateClose : venue.lateClose.closes)
-    : venue.closes;
+  const isLateDay = venue.lateClose && venue.lateClose.days.includes(day);
+  const closeStr = isLateDay ? venue.lateClose.closes : venue.closes;
   const close = Number(closeStr.slice(0, 2));
   const hours = [];
   for (let h = open; h < close; h++) hours.push(h);
